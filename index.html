@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>HÁI THUỐC</title>
+    
+    <!-- 1. ĐOẠN NÀY ĐỂ TẢI FONT CHỮ MỚI VỀ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pangolin&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" type="text/css" href="gold.css" />
+
+    <!-- 2. ĐOẠN NÀY ĐỂ ÉP GAME DÙNG FONT MỚI -->
+    <style>
+        body, .buttons, .name, .gameWords, .price, .tool, #shopName, #gameLose, .virtual_key {
+            font-family: 'Pangolin', cursive !important;
+            /* Thêm dòng dưới này để các dấu không bị đè nhau */
+            line-height: 1.2; 
+        }
+
+        /* Riêng cho nút bị lỗi bạn chỉ mũi tên đỏ */
+        #exit_level {
+            font-size: 14px !important; /* Cho chữ nhỏ lại một chút để vừa khung */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 5px;
+        }
+
+        .buttons, .name h3 {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div id='body'>
+        <div id = "bg" style="position:absolute;z-index:-1;">
+       <!--  <img src="img/open.jpg" width="100%" height="100%" /> -->
+        </div>
+        <div id='gameBoard' class='gameBoard'>
+            <div id='gameWords' class='gameWords' style="display: none; opacity: 0; font-size: 200%;">
+            </div>
+
+            <div id='name' class='name' style='display: none'>
+                <h3>THỢ SĂN THẢO DƯỢC</h3>
+            </div>
+
+            <div id='gameStart' class='buttons' style='display: none'>
+                BẮT ĐẦU
+            </div>
+
+            <div id='gameHelp' class='buttons' style='display: none'>
+                HƯỚNG DẪN
+            </div>
+
+            <div id='gameAbout' class='buttons' style='display: none'>
+                THÔNG TIN
+            </div>
+
+            <div id='gameQuit' class='buttons' style='display: none'>
+                THOÁT
+            </div>
+            <canvas id='mapCanvas' class='map' style='display: none; opacity: 0;'></canvas>
+            
+            <!-- Các phím điều khiển -->
+            <div id="key_W" class ="virtual_key"></div>
+            <div id="key_S" class ="virtual_key"></div>
+            <div id="key_up" class ="virtual_key"></div>
+            <div id="key_down" class ="virtual_key"></div>
+            <div id="exit_level" class ="virtual_key">Thoát<br>Cấp độ</div>
+            <div id="pause" class ="virtual_key">‖</div>
+            <div id="pause_animation" class="animation">TẠM DỪNG</div>
+
+            <div id='gameInformation' class='gameLines' style='display: none; top: -100px'></div>
+            <div id='gameLines' class='gameLines' style='display: none; bottom: 130px;'></div>
+
+            <div id='singleMode' class='buttons' style='display: none'>MỘT NGƯỜI</div>
+            <div id='pairMode' class='buttons' style='display: none'>HAI NGƯỜI</div>
+            
+            <div id="shopName" style="display:none;">CỬA HÀNG DƯỢC LIỆU</div>
+       
+            <!-- Các vật phẩm trong cửa hàng -->
+            <div id="enhanceStrength" class="tool">
+                <img src="img/strengthMed.png" alt="Thuốc Tăng Lực" width ="100" height="100">
+            </div>
+            <div id="enhancePrice" class="price"></div>
+            
+            <div id="fourLeaf" class="tool">
+                <img src="img/fourLeaf.png" alt="Cỏ Hên" width ="100" height="100">
+            </div>
+            <div id="leafPrice" class="price"></div>
+          
+            <div id='addStoneValue' class="tool">
+                <img src="img/stoneBook.png" alt="Sách Thảo Dược" width ="100" height="100">
+            </div>
+            <div id="stonePrice" class="price"></div>
+          
+            <div id="addDiamondValue" class="tool" >
+                <img src="img/diamondMed.png" alt="Nước Rửa Thuốc" width ="100" height="100">
+            </div>
+            <div id="diamondPrice" class="price"></div>
+        
+            <div id="bom" class="tool" >
+                <img src="img/bomb.png" alt="Thuốc Nổ" width ="100" height="100">
+            </div>
+            <div id="bomPrice" class="price"></div>
+          
+            <div id="shopLine" style="display:none"></div>
+            <div id='money'></div>
+            <div id='nextLevel'>Màn tiếp</div>
+
+            <!-- Bảng thông báo thua cuộc -->
+            <div id="gameLoseBoard" style="display:none">
+                <div id="gameLose" style="display:none">
+                   Số lượng thảo dược không đủ mục tiêu!
+                </div>
+                <div id="score" style="display:none"></div>
+                <div id="restart" class="buttons" style="display:none">Chơi lại</div>
+            </div>   
+        </div>
+    </div>
+
+    <!-- Âm thanh game -->
+    <audio id = 'BGM' src="sound/BGM.mp3" loop="loop"></audio>
+    <audio id = 'intro' src="sound/intro.mp3"></audio>
+    <audio id = 'drag' src="sound/drag.mp3"></audio>
+    <audio id = 'death' src="sound/death.mp3"></audio>
+    <audio id = 'explode' src="sound/explode.mp3"></audio>
+    <audio id = 'cursor' src="sound/Cursor2.ogg"></audio>
+    
+    <script src="gold.js" type="text/javascript" charset="utf-8"></script>
+</body>
+</html>
